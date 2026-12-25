@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vue 组件练习册 · 学习助手</title>
+<link rel="stylesheet" href="frontend/node_modules/element-plus/dist/index.css">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192f3f;--muted:#586c7a;--line:#dbe4e8;--green:#08785c;--el-color-primary:#08785c;--el-color-primary-light-3:#239c7c;--el-color-primary-light-9:#e9f8f1;--el-border-radius-base:7px}
+body{margin:0;background:#f5f8fa;color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #36ae92;outline-offset:2px}
+code,pre,kbd,.idx{font-family:Consolas,"SFMono-Regular",monospace}
+#app{min-height:100vh;display:grid;grid-template-columns:276px minmax(0,1fr)}#app[v-cloak]{display:none}
+aside.catalog{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;background:white;border-right:1px solid var(--line)}
+.brand{padding:25px 20px 17px;display:flex;align-items:center;gap:11px;font-size:18px;letter-spacing:.2px}
+.brand b{font-weight:700}.brand svg{width:34px;height:34px}
+.find{display:flex;align-items:center;margin:0 17px 12px;background:#f4f7f8;border:1px solid #e5ebee;border-radius:9px;gap:8px;padding:8px 11px;color:var(--muted)}
+.find:focus-within{border-color:var(--green)}
+.find input{border:0;outline:none;min-width:0;flex:1;background:transparent;color:var(--ink);font-size:14px}
+.find kbd{border:1px solid var(--line);border-radius:4px;line-height:1.4;padding:0 5px;background:white}
+.index{overflow:auto;padding:0 13px 20px;scrollbar-width:thin;scrollbar-color:#dce5e9 white}
+.index h3{font-size:12px;color:#607484;letter-spacing:1px;margin:14px 10px 6px;display:flex;justify-content:space-between}
+.index button{width:100%;padding:9px 11px;display:flex;gap:6px;align-items:center;justify-content:space-between;border:0;border-radius:7px;background:none;color:#314555;font-size:14px;text-align:left}
+.index code{font-size:12px;color:#738493}.index button:hover{background:#f5f8fa}.index button.active{background:#e2f5ed;color:var(--green);font-weight:600}.index button.active code{color:var(--green)}
+.page{width:min(100%,1050px);margin:0 auto;padding:26px clamp(24px,4vw,64px) 52px;min-width:0}
+.bar,.head,.preview-top,.code-toolbar,.foot,.tagrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{font-size:13px;color:var(--muted);margin-bottom:27px}
+.idx{color:#526b76;font-size:13px}.head{flex-wrap:wrap}
+h1{font-size:clamp(25px,3vw,33px);letter-spacing:-.7px;line-height:1.3;margin:0}
+.lead{color:var(--muted);margin:10px 0 22px}
+.smallbtn,.reset,.move,.copy{border:0;background:none;color:var(--green);border-radius:7px;font-size:13px;padding:5px 9px}
+.smallbtn{border:1px solid #c9dcd6;background:#fff;padding:6px 12px}
+.smallbtn:hover,.move:hover,.reset:hover{background:#e5f3ee}
+.tagrow{gap:6px;flex-wrap:wrap}.tagrow code{font-size:13px;color:var(--green);background:#e5f4ee;border-radius:6px;padding:4px 10px}
+.preview-card{background:white;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.preview-top{padding:13px 20px;font-size:14px;border-bottom:1px solid #edf1f4}.preview-top strong:before{content:"";display:inline-block;width:7px;height:7px;background:#19ac78;margin-right:9px;border-radius:50%;vertical-align:2px}
+.playground{padding:28px clamp(17px,5vw,65px);min-height:152px;display:flex;align-items:center;justify-content:center;background-image:radial-gradient(#e4eced .75px,transparent .8px);background-size:13px 13px}
+.sample{width:100%;max-width:590px;min-width:0;overflow-wrap:anywhere}
+.sample p{font-size:14px;margin:12px 0 4px;color:#47616d}
+.sample .block{display:block}.sample .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sample .flex{display:flex}.sample .items-center{align-items:center}.sample .justify-between{justify-content:space-between}.sample .gap-3{gap:.75rem}.sample .border-b{border-bottom:1px solid var(--line)}.sample .py-3{padding:12px 0}.sample .mt-3{margin-top:.75rem}.sample .min-w-0{min-width:0}.sample .truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sample .shrink-0{flex-shrink:0}.sample .whitespace-pre-wrap{white-space:pre-wrap}.sample .break-words{overflow-wrap:break-word}
+.source{margin-top:20px;border-radius:14px;background:#162739;overflow:hidden;color:#e5f0fa}
+.code-toolbar{padding:0 16px;border-bottom:1px solid #324254;flex-wrap:wrap}.switcher{display:flex;gap:16px}
+.switcher button{border:none;border-bottom:2px solid transparent;background:transparent;padding:15px 5px 13px;color:#b5c6d4;font-size:14px}
+.switcher button.selected{color:#87edc4;border-color:#73ddb1}
+.copy{background:#2a4256;color:#fff;padding:6px 13px}.copy:hover{background:#355672}
+pre{padding:19px 23px 24px;font-size:14px;line-height:1.75;overflow:auto;max-height:52vh;margin:0;tab-size:2;white-space:pre}
+pre .str{color:#f8cf91}pre .tag{color:#77e3bd}pre .kw{color:#c7b3ff}
+.context{font-size:13px;color:var(--muted);margin:12px 0 24px}
+.foot{border-top:1px solid var(--line);padding-top:15px}.move{font-size:14px}
+.mobile{display:none}
+details{padding:16px 20px;border-radius:10px;background:white;border:1px solid var(--line);margin-bottom:18px;font-size:14px}summary{cursor:pointer;color:var(--green);font-weight:600}
+@media(max-width:850px){#app{grid-template-columns:220px minmax(0,1fr)}.index button{padding:8px}.index code{display:none}.page{padding:22px}.brand{font-size:16px;padding:17px 14px}.tagrow code{font-size:12px}}
+@media(max-width:660px){#app{display:block}aside.catalog{display:none}.mobile{display:block;width:100%;margin:0 0 18px}.mobile select{width:100%;padding:10px;border:1px solid #cadad8;border-radius:7px;background:white;color:#194f43;font-size:16px}.page{padding:16px}.bar{margin-bottom:14px}.switcher{gap:9px}.switcher button,.copy{font-size:12px}.copy{padding:5px 7px}.code-toolbar{gap:4px;padding:0 10px}.move{font-size:13px}.lead{font-size:14px}pre{font-size:13px;padding:14px}.preview-top{padding:10px 14px}}
+</style>
+</head>
+<body>
+<div id="app" v-cloak>
+  <aside class="catalog">
+    <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#08785c"/><path d="m7 11 11 17 11-17h-6l-5 8-5-8Z" fill="#97f0c6"/><path d="M13 11h4l1 2 1-2h4l-5 8Z" fill="#fff"/></svg><b>Vue 组件练习册</b></div>
+    <label class="find"><svg height="17" width="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input v-model="query" ref="search" type="search" placeholder="搜索组件或快捷词" aria-label="搜索组件" @keydown.enter="firstMatch" @keydown.esc="query=''"><kbd>/</kbd></label>
+    <nav class="index" aria-label="模板目录">
+      <div v-for="group in groups" :key="group.name">
+        <h3>{{ group.name }} <span>{{ group.items.length }}</span></h3>
+        <button v-for="i in group.items" :key="i.key" :data-key="i.key" :class="{active:i.key===item.key}" :aria-current="i.key===item.key?'page':undefined" @click="choose(i.key)"><span>{{i.name}}</span><code>{{i.key}}</code></button>
+      </div>
+      <p v-if="!groups.length">没找到匹配的组件。<button @click="query=''">清空搜索</button></p>
+    </nav>
+  </aside>
+  <main class="page">
+    <div class="bar"><span>Vue 3　/　Element Plus　/　{{item.group}}</span><span class="idx">{{String(position + 1).padStart(2,'0')}} / {{items.length}}</span></div>
+    <div class="mobile"><select aria-label="选择模板" :value="item.key" @change="choose($event.target.value)"><option v-for="i in items" :key="i.key" :value="i.key">{{i.group}} · {{i.name}}　{{i.key}}</option></select></div>
+    <div class="head"><h1>{{item.name}}</h1><div class="tagrow"><code>{{ item.key }}</code><code>{{ item.key }}js</code><button class="smallbtn" @click="help=!help">如何插入</button></div></div>
+    <p class="lead">{{item.tip}}</p>
+    <details :open="help" v-if="help">
+      <summary @click.prevent="help=false">在 VS Code 里使用</summary>
+      <p>以 study-clean 为工作区。在脚本区输入 <code>{{item.key}}js</code>，在模板区输入 <code>{{item.key}}</code>，用 Ctrl + 空格选中片段，再按 Tab 或 Enter。已有同名变量和导入需要合并或改名。</p>
+      <p>也可以复制下方完整代码，粘贴到空白 .vue 文件里。示例只操作页面内的数据，刷新后还原。</p>
+    </details>
+    <section class="preview-card">
+      <div class="preview-top"><strong>交互预览</strong><button class="reset" @click="rev++">↻　重置示例</button></div>
+      <div class="playground"><div class="sample"><component :is="item.example" :key="item.key+rev"></component></div></div>
+    </section>
+    <section class="source">
+      <div class="code-toolbar">
+        <div class="switcher"><button v-for="t in tabs" :key="t.id" :class="{selected:part===t.id}" :aria-pressed="part===t.id" @click="part=t.id">{{t.label}}</button></div>
+        <button class="copy" @click="copyCode">{{copied?'已复制 ✓':'复制代码'}}</button>
+      </div>
+      <pre tabindex="0" ref="output" aria-label="示例代码"><code v-html="colored"></code></pre>
+    </section>
+    <p class="context" aria-live="polite">{{tip}}</p>
+    <div class="foot">
+      <button class="move" @click="step(-1)">←　{{neighbor(-1).name}}</button>
+      <button class="move" @click="step(1)">{{neighbor(1).name}}　→</button>
+    </div>
+  </main>
+</div>
+<p id="status" style="padding:30px">正在读取本地组件。若长时间没有显示，请检查此文件是否在 study-clean 根目录，并确认 frontend/node_modules 已安装。</p>
+<script src="frontend/node_modules/vue/dist/vue.global.prod.js"></script>
+<script src="frontend/node_modules/element-plus/dist/index.full.min.js"></script>
+<script src="frontend/node_modules/element-plus/dist/locale/zh-cn.min.js"></script>
+<script src="frontend/node_modules/@element-plus/icons-vue/dist/index.iife.min.js"></script>
+<script>
+const {ref,computed,reactive,markRaw,nextTick}=Vue
+const {ElMessage}=ElementPlus
+const {Delete}=ElementPlusIconsVue
+const items=[
+{
+  "key": "elinput",
+  "name": "普通输入框",
+  "tip": "用 v-model 绑定变量。试着输入标题，再点右侧的清除按钮。",
+  "group": "输入",
+  "script": "import { ref } from 'vue'\n\nconst title = ref('')",
+  "template": "<el-input v-model=\"title\" placeholder=\"请输入笔记标题\" clearable />\n<p>当前标题：{{ title || '还没填写' }}</p>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst title = ref('')\n<\/script>\n\n<template>\n  <el-input v-model=\"title\" placeholder=\"请输入笔记标题\" clearable />\n  <p>当前标题：{{ title || '还没填写' }}</p>\n</template>",
+  setup(){
+    const title = ref('')
+    return { title }
+  }
+},
+{
+  "key": "elpassword",
+  "name": "密码框",
+  "tip": "show-password 会显示可切换的眼睛图标。练习时请用虚构的密码。",
+  "group": "输入",
+  "script": "import { ref } from 'vue'\n\nconst password = ref('')",
+  "template": "<el-input\n  v-model=\"password\"\n  type=\"password\"\n  placeholder=\"请输入练习密码\"\n  show-password\n  autocomplete=\"off\"\n/>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst password = ref('')\n<\/script>\n\n<template>\n  <el-input\n    v-model=\"password\"\n    type=\"password\"\n    placeholder=\"请输入练习密码\"\n    show-password\n    autocomplete=\"off\"\n  />\n</template>",
+  setup(){
+    const password = ref('')
+    return { password }
+  }
+},
+{
+  "key": "eltextarea",
+  "name": "多行文本框",
+  "tip": "rows 是初始行数。maxlength 限制字数，show-word-limit 显示计数。",
+  "group": "输入",
+  "script": "import { ref } from 'vue'\n\nconst content = ref('')",
+  "template": "<el-input\n  v-model=\"content\"\n  type=\"textarea\"\n  :rows=\"5\"\n  maxlength=\"500\"\n  show-word-limit\n  placeholder=\"写下今天的学习心得\"\n/>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst content = ref('')\n<\/script>\n\n<template>\n  <el-input\n    v-model=\"content\"\n    type=\"textarea\"\n    :rows=\"5\"\n    maxlength=\"500\"\n    show-word-limit\n    placeholder=\"写下今天的学习心得\"\n  />\n</template>",
+  setup(){
+    const content = ref('')
+    return { content }
+  }
+},
+{
+  "key": "elsearch",
+  "name": "搜索框",
+  "tip": "点击搜索或按回车都会调用 search()。这个示例只筛选本地数据。",
+  "group": "输入",
+  "script": "import { ref } from 'vue'\n\nconst keyword = ref('')\nconst courses = ['Python 基础', 'Vue 组件', 'Python 异步编程']\nconst results = ref([...courses])\nconst search = () => {\n  const term = keyword.value.trim().toLowerCase()\n  results.value = courses.filter(name => name.toLowerCase().includes(term))\n}",
+  "template": "<form @submit.prevent=\"search\">\n  <el-input v-model=\"keyword\" placeholder=\"试试 Python\" clearable @clear=\"search\">\n    <template #append>\n      <el-button native-type=\"submit\">搜索</el-button>\n    </template>\n  </el-input>\n</form>\n<ul>\n  <li v-for=\"name in results\" :key=\"name\">{{ name }}</li>\n</ul>\n<p v-if=\"!results.length\">没有匹配的课程</p>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst keyword = ref('')\nconst courses = ['Python 基础', 'Vue 组件', 'Python 异步编程']\nconst results = ref([...courses])\nconst search = () => {\n  const term = keyword.value.trim().toLowerCase()\n  results.value = courses.filter(name => name.toLowerCase().includes(term))\n}\n<\/script>\n\n<template>\n  <form @submit.prevent=\"search\">\n    <el-input v-model=\"keyword\" placeholder=\"试试 Python\" clearable @clear=\"search\">\n      <template #append>\n        <el-button native-type=\"submit\">搜索</el-button>\n      </template>\n    </el-input>\n  </form>\n  <ul>\n    <li v-for=\"name in results\" :key=\"name\">{{ name }}</li>\n  </ul>\n  <p v-if=\"!results.length\">没有匹配的课程</p>\n</template>",
+  setup(){
+    const keyword = ref('')
+    const courses = ['Python 基础', 'Vue 组件', 'Python 异步编程']
+    const results = ref([...courses])
+    const search = () => {
+      const term = keyword.value.trim().toLowerCase()
+      results.value = courses.filter(name => name.toLowerCase().includes(term))
+    }
+    return { keyword, courses, results, search }
+  }
+},
+{
+  "key": "elnumber",
+  "name": "数字输入框",
+  "tip": "数字属性前面加冒号，限制范围和步长。",
+  "group": "输入",
+  "script": "import { ref } from 'vue'\n\nconst minutes = ref<number | undefined>(30)",
+  "template": "<el-input-number v-model=\"minutes\" :min=\"5\" :max=\"120\" :step=\"5\" />\n<span> 分钟</span>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst minutes = ref<number | undefined>(30)\n<\/script>\n\n<template>\n  <el-input-number v-model=\"minutes\" :min=\"5\" :max=\"120\" :step=\"5\" />\n  <span> 分钟</span>\n</template>",
+  setup(){
+    const minutes = ref(30)
+    return { minutes }
+  }
+},
+{
+  "key": "eldate",
+  "name": "日期选择器",
+  "tip": "value-format 决定变量中保存的格式。这里保存年月日字符串。",
+  "group": "输入",
+  "script": "import { ref } from 'vue'\n\nconst deadline = ref('')",
+  "template": "<el-date-picker v-model=\"deadline\" type=\"date\"\n  value-format=\"YYYY-MM-DD\" placeholder=\"选择截止日期\" />\n<p>截止日期：{{ deadline || '未设置' }}</p>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst deadline = ref('')\n<\/script>\n\n<template>\n  <el-date-picker v-model=\"deadline\" type=\"date\"\n    value-format=\"YYYY-MM-DD\" placeholder=\"选择截止日期\" />\n  <p>截止日期：{{ deadline || '未设置' }}</p>\n</template>",
+  setup(){
+    const deadline = ref('')
+    return { deadline }
+  }
+},
+{
+  "key": "eltime",
+  "name": "时间选择器",
+  "tip": "format 控制显示，value-format 决定传给后端的值。",
+  "group": "输入",
+  "script": "import { ref } from 'vue'\n\nconst reminder = ref('19:30')",
+  "template": "<el-time-picker v-model=\"reminder\" format=\"HH:mm\" value-format=\"HH:mm\"\n  placeholder=\"选择提醒时间\" />\n<p>提醒时间：{{ reminder || '未设置' }}</p>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst reminder = ref('19:30')\n<\/script>\n\n<template>\n  <el-time-picker v-model=\"reminder\" format=\"HH:mm\" value-format=\"HH:mm\"\n    placeholder=\"选择提醒时间\" />\n  <p>提醒时间：{{ reminder || '未设置' }}</p>\n</template>",
+  setup(){
+    const reminder = ref('19:30')
+    return { reminder }
+  }
+},
+{
+  "key": "elfile",
+  "name": "文件选择框",
+  "tip": "选择文件后读取 File 对象。这里只显示文件信息，未上传任何文件。",
+  "group": "输入",
+  "script": "import { ref } from 'vue'\n\nconst selected = ref<File | null>(null)\nconst pickFile = (event: Event) => {\n  const input = event.target as HTMLInputElement\n  selected.value = input.files?.[0] ?? null\n}",
+  "template": "<input type=\"file\" accept=\".txt,.md,.pdf,.docx,.pptx\" @change=\"pickFile\" />\n<p v-if=\"selected\">{{ selected.name }} · {{ selected.size }} 字节</p>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst selected = ref<File | null>(null)\nconst pickFile = (event: Event) => {\n  const input = event.target as HTMLInputElement\n  selected.value = input.files?.[0] ?? null\n}\n<\/script>\n\n<template>\n  <input type=\"file\" accept=\".txt,.md,.pdf,.docx,.pptx\" @change=\"pickFile\" />\n  <p v-if=\"selected\">{{ selected.name }} · {{ selected.size }} 字节</p>\n</template>",
+  setup(){
+    const selected = ref(null)
+    const pickFile = (event) => {
+      const input = event.target
+      selected.value = input.files?.[0] ?? null
+    }
+    return { selected, pickFile }
+  }
+},
+{
+  "key": "elselect",
+  "name": "下拉单选",
+  "tip": "label 决定用户看见的文字，value 决定实际保存的值。",
+  "group": "选择",
+  "script": "import { ref } from 'vue'\n\nconst courseId = ref('')\nconst courses = [\n  { id: 'c1', title: 'Python 基础' },\n  { id: 'c2', title: 'Vue 组件' },\n]",
+  "template": "<el-select v-model=\"courseId\" placeholder=\"请选择所属课程\" clearable>\n  <el-option v-for=\"item in courses\" :key=\"item.id\"\n    :label=\"item.title\" :value=\"item.id\" />\n</el-select>\n<p>课程 ID：{{ courseId || '未选择' }}</p>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst courseId = ref('')\nconst courses = [\n  { id: 'c1', title: 'Python 基础' },\n  { id: 'c2', title: 'Vue 组件' },\n]\n<\/script>\n\n<template>\n  <el-select v-model=\"courseId\" placeholder=\"请选择所属课程\" clearable>\n    <el-option v-for=\"item in courses\" :key=\"item.id\"\n      :label=\"item.title\" :value=\"item.id\" />\n  </el-select>\n  <p>课程 ID：{{ courseId || '未选择' }}</p>\n</template>",
+  setup(){
+    const courseId = ref('')
+    const courses = [
+      { id: 'c1', title: 'Python 基础' },
+      { id: 'c2', title: 'Vue 组件' },
+    ]
+    return { courseId, courses }
+  }
+},
+{
+  "key": "elmulti",
+  "name": "下拉多选",
+  "tip": "多选使用数组。以后引用多份资料时，可以把这个数组作为 document_ids 传给后端。",
+  "group": "选择",
+  "script": "import { ref } from 'vue'\n\nconst documentIds = ref<string[]>([])\nconst files = [\n  { id: 'd1', name: '第一章.pdf' },\n  { id: 'd2', name: '课堂笔记.md' },\n  { id: 'd3', name: '练习题.txt' },\n]",
+  "template": "<el-select v-model=\"documentIds\" multiple clearable placeholder=\"选择资料\">\n  <el-option v-for=\"file in files\" :key=\"file.id\"\n    :label=\"file.name\" :value=\"file.id\" />\n</el-select>\n<p>已选 ID：{{ documentIds.join(', ') || '无' }}</p>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst documentIds = ref<string[]>([])\nconst files = [\n  { id: 'd1', name: '第一章.pdf' },\n  { id: 'd2', name: '课堂笔记.md' },\n  { id: 'd3', name: '练习题.txt' },\n]\n<\/script>\n\n<template>\n  <el-select v-model=\"documentIds\" multiple clearable placeholder=\"选择资料\">\n    <el-option v-for=\"file in files\" :key=\"file.id\"\n      :label=\"file.name\" :value=\"file.id\" />\n  </el-select>\n  <p>已选 ID：{{ documentIds.join(', ') || '无' }}</p>\n</template>",
+  setup(){
+    const documentIds = ref([])
+    const files = [
+      { id: 'd1', name: '第一章.pdf' },
+      { id: 'd2', name: '课堂笔记.md' },
+      { id: 'd3', name: '练习题.txt' },
+    ]
+    return { documentIds, files }
+  }
+},
+{
+  "key": "elradio",
+  "name": "单选按钮",
+  "tip": "多个选项共用一个变量，点击后只会选中一个。",
+  "group": "选择",
+  "script": "import { ref } from 'vue'\n\nconst level = ref<string | number | boolean | undefined>('basic')",
+  "template": "<el-radio-group v-model=\"level\">\n  <el-radio value=\"basic\">基础</el-radio>\n  <el-radio value=\"advanced\">进阶</el-radio>\n</el-radio-group>\n<p>当前难度：{{ level }}</p>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst level = ref<string | number | boolean | undefined>('basic')\n<\/script>\n\n<template>\n  <el-radio-group v-model=\"level\">\n    <el-radio value=\"basic\">基础</el-radio>\n    <el-radio value=\"advanced\">进阶</el-radio>\n  </el-radio-group>\n  <p>当前难度：{{ level }}</p>\n</template>",
+  setup(){
+    const level = ref('basic')
+    return { level }
+  }
+},
+{
+  "key": "elcheck",
+  "name": "复选框",
+  "tip": "单个复选框通常绑定布尔值。这里用它控制按钮能否点击。",
+  "group": "选择",
+  "script": "import { ref } from 'vue'\n\nconst agreed = ref<boolean | string | number>(false)",
+  "template": "<el-checkbox v-model=\"agreed\">我已检查内容</el-checkbox>\n<el-button type=\"primary\" :disabled=\"!agreed\" @click=\"agreed = false\">\n  确认并重置\n</el-button>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst agreed = ref<boolean | string | number>(false)\n<\/script>\n\n<template>\n  <el-checkbox v-model=\"agreed\">我已检查内容</el-checkbox>\n  <el-button type=\"primary\" :disabled=\"!agreed\" @click=\"agreed = false\">\n    确认并重置\n  </el-button>\n</template>",
+  setup(){
+    const agreed = ref(false)
+    return { agreed }
+  }
+},
+{
+  "key": "elchecks",
+  "name": "复选框组",
+  "tip": "同一组复选框使用数组保存所有被选中的值。",
+  "group": "选择",
+  "script": "import { ref } from 'vue'\n\nconst topics = ref<(string | number)[]>(['vue'])",
+  "template": "<el-checkbox-group v-model=\"topics\">\n  <el-checkbox value=\"vue\">Vue</el-checkbox>\n  <el-checkbox value=\"python\">Python</el-checkbox>\n  <el-checkbox value=\"sql\">SQL</el-checkbox>\n</el-checkbox-group>\n<p>选中了 {{ topics.length }} 项</p>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst topics = ref<(string | number)[]>(['vue'])\n<\/script>\n\n<template>\n  <el-checkbox-group v-model=\"topics\">\n    <el-checkbox value=\"vue\">Vue</el-checkbox>\n    <el-checkbox value=\"python\">Python</el-checkbox>\n    <el-checkbox value=\"sql\">SQL</el-checkbox>\n  </el-checkbox-group>\n  <p>选中了 {{ topics.length }} 项</p>\n</template>",
+  setup(){
+    const topics = ref(['vue'])
+    return { topics }
+  }
+},
+{
+  "key": "elswitch",
+  "name": "开关",
+  "tip": "开关默认绑定 true 或 false。通过 v-if 控制提示文字。",
+  "group": "选择",
+  "script": "import { ref } from 'vue'\n\nconst enabled = ref<boolean | string | number>(true)",
+  "template": "<el-switch v-model=\"enabled\" active-text=\"开启提醒\" inactive-text=\"关闭\" />\n<p v-if=\"enabled\">已开启学习提醒</p>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst enabled = ref<boolean | string | number>(true)\n<\/script>\n\n<template>\n  <el-switch v-model=\"enabled\" active-text=\"开启提醒\" inactive-text=\"关闭\" />\n  <p v-if=\"enabled\">已开启学习提醒</p>\n</template>",
+  setup(){
+    const enabled = ref(true)
+    return { enabled }
+  }
+},
+{
+  "key": "elslider",
+  "name": "滑块",
+  "tip": "用 :min、:max 和 :step 控制可选范围和间隔。",
+  "group": "选择",
+  "script": "import { ref } from 'vue'\n\nconst goal = ref<number | number[]>(40)",
+  "template": "<el-slider v-model=\"goal\" :min=\"10\" :max=\"100\" :step=\"10\" />\n<p>每日目标：{{ goal }} 道题</p>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst goal = ref<number | number[]>(40)\n<\/script>\n\n<template>\n  <el-slider v-model=\"goal\" :min=\"10\" :max=\"100\" :step=\"10\" />\n  <p>每日目标：{{ goal }} 道题</p>\n</template>",
+  setup(){
+    const goal = ref(40)
+    return { goal }
+  }
+},
+{
+  "key": "elbutton",
+  "name": "基础按钮",
+  "tip": "type 控制配色，plain 使用浅色样式，round 增加圆角，link 显示成文字。",
+  "group": "操作",
+  "script": "import { ref } from 'vue'\n\nconst count = ref(0)",
+  "template": "<el-button type=\"primary\" @click=\"count++\">点击 {{ count }} 次</el-button>\n<el-button type=\"success\" plain round @click=\"count = 0\">重置</el-button>\n<el-button type=\"danger\" link @click=\"count = 0\">清零</el-button>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst count = ref(0)\n<\/script>\n\n<template>\n  <el-button type=\"primary\" @click=\"count++\">点击 {{ count }} 次</el-button>\n  <el-button type=\"success\" plain round @click=\"count = 0\">重置</el-button>\n  <el-button type=\"danger\" link @click=\"count = 0\">清零</el-button>\n</template>",
+  setup(){
+    const count = ref(0)
+    return { count }
+  }
+},
+{
+  "key": "eldelete",
+  "name": "删除图标与确认",
+  "tip": "图标按钮配上确认框。这里只移除本地示例，点击恢复即可重新练习。",
+  "group": "操作",
+  "script": "import { ref } from 'vue'\nimport { Delete } from '@element-plus/icons-vue'\n\nconst visible = ref(true)",
+  "template": "<el-popconfirm v-if=\"visible\" title=\"确定移除这条示例吗？\"\n  confirm-button-text=\"确定\" cancel-button-text=\"取消\" @confirm=\"visible = false\">\n  <template #reference>\n    <el-button type=\"danger\" plain circle :icon=\"Delete\">\n      <span class=\"sr-only\">删除示例</span>\n    </el-button>\n  </template>\n</el-popconfirm>\n<el-button v-else link type=\"primary\" @click=\"visible = true\">恢复示例</el-button>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { Delete } from '@element-plus/icons-vue'\n\nconst visible = ref(true)\n<\/script>\n\n<template>\n  <el-popconfirm v-if=\"visible\" title=\"确定移除这条示例吗？\"\n    confirm-button-text=\"确定\" cancel-button-text=\"取消\" @confirm=\"visible = false\">\n    <template #reference>\n      <el-button type=\"danger\" plain circle :icon=\"Delete\">\n        <span class=\"sr-only\">删除示例</span>\n      </el-button>\n    </template>\n  </el-popconfirm>\n  <el-button v-else link type=\"primary\" @click=\"visible = true\">恢复示例</el-button>\n</template>",
+  setup(){
+    const visible = ref(true)
+    return { visible, Delete }
+  }
+},
+{
+  "key": "elloading",
+  "name": "加载按钮",
+  "tip": "请求开始时设置 busy，结束时在 finally 中恢复。此处用计时器模拟等待。",
+  "group": "操作",
+  "script": "import { ref } from 'vue'\nimport { ElMessage } from 'element-plus'\n\nconst busy = ref(false)\nconst save = async () => {\n  if (busy.value) return\n  busy.value = true\n  try {\n    await new Promise(resolve => setTimeout(resolve, 800))\n    ElMessage.success('模拟保存完成')\n  } finally {\n    busy.value = false\n  }\n}",
+  "template": "<el-button type=\"primary\" :loading=\"busy\" @click=\"save\">\n  {{ busy ? '保存中' : '保存笔记' }}\n</el-button>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { ElMessage } from 'element-plus'\n\nconst busy = ref(false)\nconst save = async () => {\n  if (busy.value) return\n  busy.value = true\n  try {\n    await new Promise(resolve => setTimeout(resolve, 800))\n    ElMessage.success('模拟保存完成')\n  } finally {\n    busy.value = false\n  }\n}\n<\/script>\n\n<template>\n  <el-button type=\"primary\" :loading=\"busy\" @click=\"save\">\n    {{ busy ? '保存中' : '保存笔记' }}\n  </el-button>\n</template>",
+  setup(){
+    const busy = ref(false)
+    const save = async () => {
+      if (busy.value) return
+      busy.value = true
+      try {
+        await new Promise(resolve => setTimeout(resolve, 800))
+        ElMessage.success('模拟保存完成')
+      } finally {
+        busy.value = false
+      }
+    }
+    return { busy, save }
+  }
+},
+{
+  "key": "elmessage",
+  "name": "消息提示",
+  "tip": "ElMessage 是脚本里调用的函数。把提示放在提交成功或捕获错误的分支里。",
+  "group": "操作",
+  "script": "import {  } from 'vue'\nimport { ElMessage } from 'element-plus'\n\nconst notifySuccess = () => ElMessage.success('保存成功')\nconst notifyError = () => ElMessage.error('请先填写标题')",
+  "template": "<el-button type=\"success\" plain @click=\"notifySuccess\">成功提示</el-button>\n<el-button type=\"danger\" plain @click=\"notifyError\">错误提示</el-button>",
+  "full": "<script setup lang=\"ts\">\nimport {  } from 'vue'\nimport { ElMessage } from 'element-plus'\n\nconst notifySuccess = () => ElMessage.success('保存成功')\nconst notifyError = () => ElMessage.error('请先填写标题')\n<\/script>\n\n<template>\n  <el-button type=\"success\" plain @click=\"notifySuccess\">成功提示</el-button>\n  <el-button type=\"danger\" plain @click=\"notifyError\">错误提示</el-button>\n</template>",
+  setup(){
+    const notifySuccess = () => ElMessage.success('保存成功')
+    const notifyError = () => ElMessage.error('请先填写标题')
+    return { notifySuccess, notifyError }
+  }
+},
+{
+  "key": "eldialog",
+  "name": "弹窗编辑",
+  "tip": "用布尔值控制弹窗。打开时复制原值，点取消不会改动已经保存的标题。",
+  "group": "操作",
+  "script": "import { ref } from 'vue'\n\nconst open = ref(false)\nconst title = ref('Vue 学习笔记')\nconst draft = ref('')\nconst edit = () => {\n  draft.value = title.value\n  open.value = true\n}\nconst save = () => {\n  title.value = draft.value.trim()\n  open.value = false\n}",
+  "template": "<p>{{ title }}</p>\n<el-button type=\"primary\" plain @click=\"edit\">修改标题</el-button>\n<el-dialog v-model=\"open\" title=\"修改标题\" width=\"min(420px, 92vw)\">\n  <el-input v-model=\"draft\" maxlength=\"120\" placeholder=\"输入新标题\" />\n  <template #footer>\n    <el-button @click=\"open = false\">取消</el-button>\n    <el-button type=\"primary\" :disabled=\"!draft.trim()\" @click=\"save\">确定</el-button>\n  </template>\n</el-dialog>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst open = ref(false)\nconst title = ref('Vue 学习笔记')\nconst draft = ref('')\nconst edit = () => {\n  draft.value = title.value\n  open.value = true\n}\nconst save = () => {\n  title.value = draft.value.trim()\n  open.value = false\n}\n<\/script>\n\n<template>\n  <p>{{ title }}</p>\n  <el-button type=\"primary\" plain @click=\"edit\">修改标题</el-button>\n  <el-dialog v-model=\"open\" title=\"修改标题\" width=\"min(420px, 92vw)\">\n    <el-input v-model=\"draft\" maxlength=\"120\" placeholder=\"输入新标题\" />\n    <template #footer>\n      <el-button @click=\"open = false\">取消</el-button>\n      <el-button type=\"primary\" :disabled=\"!draft.trim()\" @click=\"save\">确定</el-button>\n    </template>\n  </el-dialog>\n</template>",
+  setup(){
+    const open = ref(false)
+    const title = ref('Vue 学习笔记')
+    const draft = ref('')
+    const edit = () => {
+      draft.value = title.value
+      open.value = true
+    }
+    const save = () => {
+      title.value = draft.value.trim()
+      open.value = false
+    }
+    return { open, title, draft, edit, save }
+  }
+},
+{
+  "key": "eldrawer",
+  "name": "侧边抽屉",
+  "tip": "适合放筛选器或当前笔记的详情。",
+  "group": "操作",
+  "script": "import { ref } from 'vue'\n\nconst drawerOpen = ref(false)",
+  "template": "<el-button @click=\"drawerOpen = true\">查看详情</el-button>\n<el-drawer v-model=\"drawerOpen\" title=\"笔记详情\" size=\"min(380px, 90vw)\">\n  <p>所属课程：Python 基础</p>\n  <p>标签：异步编程</p>\n</el-drawer>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst drawerOpen = ref(false)\n<\/script>\n\n<template>\n  <el-button @click=\"drawerOpen = true\">查看详情</el-button>\n  <el-drawer v-model=\"drawerOpen\" title=\"笔记详情\" size=\"min(380px, 90vw)\">\n    <p>所属课程：Python 基础</p>\n    <p>标签：异步编程</p>\n  </el-drawer>\n</template>",
+  setup(){
+    const drawerOpen = ref(false)
+    return { drawerOpen }
+  }
+},
+{
+  "key": "eltooltip",
+  "name": "悬停提示",
+  "tip": "鼠标悬停时解释按钮用途。",
+  "group": "操作",
+  "script": "import { ref } from 'vue'\n\nconst pinned = ref(false)",
+  "template": "<el-tooltip :content=\"pinned ? '取消置顶' : '把这条笔记放到最前面'\" placement=\"top\">\n  <el-button @click=\"pinned = !pinned\">{{ pinned ? '已置顶' : '置顶' }}</el-button>\n</el-tooltip>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst pinned = ref(false)\n<\/script>\n\n<template>\n  <el-tooltip :content=\"pinned ? '取消置顶' : '把这条笔记放到最前面'\" placement=\"top\">\n    <el-button @click=\"pinned = !pinned\">{{ pinned ? '已置顶' : '置顶' }}</el-button>\n  </el-tooltip>\n</template>",
+  setup(){
+    const pinned = ref(false)
+    return { pinned }
+  }
+},
+{
+  "key": "elcard",
+  "name": "卡片",
+  "tip": "用 #header 放标题，正文写在卡片内部。",
+  "group": "展示",
+  "script": "import { ref } from 'vue'\n\nconst courseTitle = ref('Python 异步编程')",
+  "template": "<el-card shadow=\"hover\">\n  <template #header>{{ courseTitle }}</template>\n  <p>学习目标：理解 async 和 await。</p>\n  <el-tag type=\"success\">进行中</el-tag>\n</el-card>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst courseTitle = ref('Python 异步编程')\n<\/script>\n\n<template>\n  <el-card shadow=\"hover\">\n    <template #header>{{ courseTitle }}</template>\n    <p>学习目标：理解 async 和 await。</p>\n    <el-tag type=\"success\">进行中</el-tag>\n  </el-card>\n</template>",
+  setup(){
+    const courseTitle = ref('Python 异步编程')
+    return { courseTitle }
+  }
+},
+{
+  "key": "eltable",
+  "name": "数据表格",
+  "tip": "data 绑定数组，prop 填属性名，#default 让你拿到当前行 row。",
+  "group": "展示",
+  "script": "import { ref } from 'vue'\n\nconst rows = ref([\n  { id: 1, title: 'Python 基础', count: 5 },\n  { id: 2, title: 'Vue 组件', count: 8 },\n])\nconst picked = ref('')",
+  "template": "<el-table :data=\"rows\" stripe row-key=\"id\">\n  <el-table-column prop=\"title\" label=\"课程\" min-width=\"110\" />\n  <el-table-column prop=\"count\" label=\"笔记数\" width=\"80\" />\n  <el-table-column label=\"操作\" width=\"75\">\n    <template #default=\"{ row }\">\n      <el-button link type=\"primary\" @click=\"picked = row.title\">选择</el-button>\n    </template>\n  </el-table-column>\n</el-table>\n<p>已选：{{ picked || '无' }}</p>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst rows = ref([\n  { id: 1, title: 'Python 基础', count: 5 },\n  { id: 2, title: 'Vue 组件', count: 8 },\n])\nconst picked = ref('')\n<\/script>\n\n<template>\n  <el-table :data=\"rows\" stripe row-key=\"id\">\n    <el-table-column prop=\"title\" label=\"课程\" min-width=\"110\" />\n    <el-table-column prop=\"count\" label=\"笔记数\" width=\"80\" />\n    <el-table-column label=\"操作\" width=\"75\">\n      <template #default=\"{ row }\">\n        <el-button link type=\"primary\" @click=\"picked = row.title\">选择</el-button>\n      </template>\n    </el-table-column>\n  </el-table>\n  <p>已选：{{ picked || '无' }}</p>\n</template>",
+  setup(){
+    const rows = ref([
+      { id: 1, title: 'Python 基础', count: 5 },
+      { id: 2, title: 'Vue 组件', count: 8 },
+    ])
+    const picked = ref('')
+    return { rows, picked }
+  }
+},
+{
+  "key": "elpager",
+  "name": "分页列表",
+  "tip": "用 computed 计算当前页的内容。这里所有数据都在本地。",
+  "group": "展示",
+  "script": "import { ref, computed } from 'vue'\n\nconst page = ref(1)\nconst pageSize = 3\nconst items = Array.from({ length: 12 }, (_, i) => '笔记 ' + (i + 1))\nconst current = computed(() => {\n  const start = (page.value - 1) * pageSize\n  return items.slice(start, start + pageSize)\n})",
+  "template": "<ul>\n  <li v-for=\"item in current\" :key=\"item\">{{ item }}</li>\n</ul>\n<el-pagination v-model:current-page=\"page\" :page-size=\"pageSize\"\n  :total=\"items.length\" layout=\"prev, pager, next\" />",
+  "full": "<script setup lang=\"ts\">\nimport { ref, computed } from 'vue'\n\nconst page = ref(1)\nconst pageSize = 3\nconst items = Array.from({ length: 12 }, (_, i) => '笔记 ' + (i + 1))\nconst current = computed(() => {\n  const start = (page.value - 1) * pageSize\n  return items.slice(start, start + pageSize)\n})\n<\/script>\n\n<template>\n  <ul>\n    <li v-for=\"item in current\" :key=\"item\">{{ item }}</li>\n  </ul>\n  <el-pagination v-model:current-page=\"page\" :page-size=\"pageSize\"\n    :total=\"items.length\" layout=\"prev, pager, next\" />\n</template>",
+  setup(){
+    const page = ref(1)
+    const pageSize = 3
+    const items = Array.from({ length: 12 }, (_, i) => '笔记 ' + (i + 1))
+    const current = computed(() => {
+      const start = (page.value - 1) * pageSize
+      return items.slice(start, start + pageSize)
+    })
+    return { page, pageSize, items, current }
+  }
+},
+{
+  "key": "eltabs",
+  "name": "标签页",
+  "tip": "每个 name 唯一，v-model 保存当前选中的 name。",
+  "group": "展示",
+  "script": "import { ref } from 'vue'\n\nconst activeTab = ref<string | number>('note')",
+  "template": "<el-tabs v-model=\"activeTab\">\n  <el-tab-pane label=\"我的笔记\" name=\"note\">本周新建 3 条笔记</el-tab-pane>\n  <el-tab-pane label=\"课程资料\" name=\"files\">已上传 2 份资料</el-tab-pane>\n</el-tabs>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst activeTab = ref<string | number>('note')\n<\/script>\n\n<template>\n  <el-tabs v-model=\"activeTab\">\n    <el-tab-pane label=\"我的笔记\" name=\"note\">本周新建 3 条笔记</el-tab-pane>\n    <el-tab-pane label=\"课程资料\" name=\"files\">已上传 2 份资料</el-tab-pane>\n  </el-tabs>\n</template>",
+  setup(){
+    const activeTab = ref('note')
+    return { activeTab }
+  }
+},
+{
+  "key": "elcollapse",
+  "name": "折叠面板",
+  "tip": "点击问题展开答案，用数组记住已展开的条目。",
+  "group": "展示",
+  "script": "import { ref } from 'vue'\nimport type { CollapseModelValue } from 'element-plus'\n\nconst expanded = ref<CollapseModelValue>(['one'])",
+  "template": "<el-collapse v-model=\"expanded\">\n  <el-collapse-item title=\"v-model 有什么用？\" name=\"one\">\n    输入内容改变时，绑定的变量也跟着变化。\n  </el-collapse-item>\n  <el-collapse-item title=\"怎么监听点击？\" name=\"two\">\n    使用 @click 绑定一个函数。\n  </el-collapse-item>\n</el-collapse>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport type { CollapseModelValue } from 'element-plus'\n\nconst expanded = ref<CollapseModelValue>(['one'])\n<\/script>\n\n<template>\n  <el-collapse v-model=\"expanded\">\n    <el-collapse-item title=\"v-model 有什么用？\" name=\"one\">\n      输入内容改变时，绑定的变量也跟着变化。\n    </el-collapse-item>\n    <el-collapse-item title=\"怎么监听点击？\" name=\"two\">\n      使用 @click 绑定一个函数。\n    </el-collapse-item>\n  </el-collapse>\n</template>",
+  setup(){
+    const expanded = ref(['one'])
+    return { expanded }
+  }
+},
+{
+  "key": "eltag",
+  "name": "可删除标签",
+  "tip": "监听 close 事件，从数组移除对应项。",
+  "group": "展示",
+  "script": "import { ref } from 'vue'\n\nconst tags = ref(['Vue', 'FastAPI', 'SQL'])",
+  "template": "<el-space wrap>\n  <el-tag v-for=\"tag in tags\" :key=\"tag\" closable\n    @close=\"tags = tags.filter(item => item !== tag)\">\n    {{ tag }}\n  </el-tag>\n  <el-button link @click=\"tags = ['Vue', 'FastAPI', 'SQL']\">恢复</el-button>\n</el-space>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst tags = ref(['Vue', 'FastAPI', 'SQL'])\n<\/script>\n\n<template>\n  <el-space wrap>\n    <el-tag v-for=\"tag in tags\" :key=\"tag\" closable\n      @close=\"tags = tags.filter(item => item !== tag)\">\n      {{ tag }}\n    </el-tag>\n    <el-button link @click=\"tags = ['Vue', 'FastAPI', 'SQL']\">恢复</el-button>\n  </el-space>\n</template>",
+  setup(){
+    const tags = ref(['Vue', 'FastAPI', 'SQL'])
+    return { tags }
+  }
+},
+{
+  "key": "elprogress",
+  "name": "进度条",
+  "tip": "percentage 的范围是 0 到 100。",
+  "group": "展示",
+  "script": "import { ref } from 'vue'\n\nconst percent = ref(30)",
+  "template": "<el-progress :percentage=\"percent\" />\n<el-button @click=\"percent = Math.min(percent + 10, 100)\">完成一题</el-button>\n<el-button @click=\"percent = 0\">重置</el-button>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst percent = ref(30)\n<\/script>\n\n<template>\n  <el-progress :percentage=\"percent\" />\n  <el-button @click=\"percent = Math.min(percent + 10, 100)\">完成一题</el-button>\n  <el-button @click=\"percent = 0\">重置</el-button>\n</template>",
+  setup(){
+    const percent = ref(30)
+    return { percent }
+  }
+},
+{
+  "key": "elempty",
+  "name": "空状态",
+  "tip": "列表长度为 0 时显示引导，用 v-else 显示已有内容。",
+  "group": "展示",
+  "script": "import { ref } from 'vue'\n\nconst notes = ref<string[]>([])",
+  "template": "<el-empty v-if=\"!notes.length\" description=\"还没有笔记\" :image-size=\"80\">\n  <el-button type=\"primary\" @click=\"notes.push('我的第一篇笔记')\">新建示例</el-button>\n</el-empty>\n<div v-else>\n  <p v-for=\"note in notes\" :key=\"note\">{{ note }}</p>\n  <el-button @click=\"notes = []\">清空示例</el-button>\n</div>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst notes = ref<string[]>([])\n<\/script>\n\n<template>\n  <el-empty v-if=\"!notes.length\" description=\"还没有笔记\" :image-size=\"80\">\n    <el-button type=\"primary\" @click=\"notes.push('我的第一篇笔记')\">新建示例</el-button>\n  </el-empty>\n  <div v-else>\n    <p v-for=\"note in notes\" :key=\"note\">{{ note }}</p>\n    <el-button @click=\"notes = []\">清空示例</el-button>\n  </div>\n</template>",
+  setup(){
+    const notes = ref([])
+    return { notes }
+  }
+},
+{
+  "key": "elrow",
+  "name": "标题与按钮两端对齐",
+  "tip": "Tailwind 的 flex、items-center 和 justify-between 都写在 class 里。truncate 让长标题显示省略号。",
+  "group": "组合",
+  "script": "import { ref } from 'vue'\n\nconst notes = ref([\n  { id: 1, title: 'Python 学习笔记' },\n  { id: 2, title: 'Vue 路由与组件' },\n])",
+  "template": "<div v-for=\"note in notes\" :key=\"note.id\"\n  class=\"flex items-center justify-between gap-3 border-b py-3\">\n  <span class=\"min-w-0 truncate\" :title=\"note.title\">{{ note.title }}</span>\n  <el-button class=\"shrink-0\" type=\"danger\" plain round size=\"small\"\n    @click=\"notes = notes.filter(item => item.id !== note.id)\">\n    删除\n  </el-button>\n</div>\n<p v-if=\"!notes.length\">示例已清空</p>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst notes = ref([\n  { id: 1, title: 'Python 学习笔记' },\n  { id: 2, title: 'Vue 路由与组件' },\n])\n<\/script>\n\n<template>\n  <div v-for=\"note in notes\" :key=\"note.id\"\n    class=\"flex items-center justify-between gap-3 border-b py-3\">\n    <span class=\"min-w-0 truncate\" :title=\"note.title\">{{ note.title }}</span>\n    <el-button class=\"shrink-0\" type=\"danger\" plain round size=\"small\"\n      @click=\"notes = notes.filter(item => item.id !== note.id)\">\n      删除\n    </el-button>\n  </div>\n  <p v-if=\"!notes.length\">示例已清空</p>\n</template>",
+  setup(){
+    const notes = ref([
+      { id: 1, title: 'Python 学习笔记' },
+      { id: 2, title: 'Vue 路由与组件' },
+    ])
+    return { notes }
+  }
+},
+{
+  "key": "elform",
+  "name": "表单与校验",
+  "tip": "reactive 管理多个字段。@submit.prevent 阻止浏览器刷新。",
+  "group": "组合",
+  "script": "import { ref, reactive } from 'vue'\nimport { ElMessage } from 'element-plus'\n\nconst form = reactive({ title: '', content: '' })\nconst saved = ref('')\nconst submit = () => {\n  if (!form.title.trim()) {\n    ElMessage.warning('请先填写标题')\n    return\n  }\n  saved.value = form.title.trim()\n  ElMessage.success('已在本页记录标题')\n}",
+  "template": "<form @submit.prevent=\"submit\">\n  <label for=\"note-title\">标题（必填）</label>\n  <el-input id=\"note-title\" v-model=\"form.title\" maxlength=\"120\" clearable />\n  <label for=\"note-content\" class=\"mt-3 block\">正文</label>\n  <el-input id=\"note-content\" v-model=\"form.content\" type=\"textarea\" :rows=\"3\" />\n  <el-button class=\"mt-3\" native-type=\"submit\" type=\"primary\">提交示例</el-button>\n</form>\n<p v-if=\"saved\">上次提交：{{ saved }}</p>",
+  "full": "<script setup lang=\"ts\">\nimport { ref, reactive } from 'vue'\nimport { ElMessage } from 'element-plus'\n\nconst form = reactive({ title: '', content: '' })\nconst saved = ref('')\nconst submit = () => {\n  if (!form.title.trim()) {\n    ElMessage.warning('请先填写标题')\n    return\n  }\n  saved.value = form.title.trim()\n  ElMessage.success('已在本页记录标题')\n}\n<\/script>\n\n<template>\n  <form @submit.prevent=\"submit\">\n    <label for=\"note-title\">标题（必填）</label>\n    <el-input id=\"note-title\" v-model=\"form.title\" maxlength=\"120\" clearable />\n    <label for=\"note-content\" class=\"mt-3 block\">正文</label>\n    <el-input id=\"note-content\" v-model=\"form.content\" type=\"textarea\" :rows=\"3\" />\n    <el-button class=\"mt-3\" native-type=\"submit\" type=\"primary\">提交示例</el-button>\n  </form>\n  <p v-if=\"saved\">上次提交：{{ saved }}</p>\n</template>",
+  setup(){
+    const form = reactive({ title: '', content: '' })
+    const saved = ref('')
+    const submit = () => {
+      if (!form.title.trim()) {
+        ElMessage.warning('请先填写标题')
+        return
+      }
+      saved.value = form.title.trim()
+      ElMessage.success('已在本页记录标题')
+    }
+    return { form, saved, submit }
+  }
+},
+{
+  "key": "elchat",
+  "name": "AI 聊天输入区",
+  "tip": "Enter 换行，Ctrl + Enter 发送。这里用本地回显练习，接入真实模型时再调用 chatApi.ask()。",
+  "group": "组合",
+  "script": "import { ref } from 'vue'\n\nconst question = ref('')\nconst messages = ref<string[]>([])\nconst send = () => {\n  const text = question.value.trim()\n  if (!text) return\n  messages.value.push(text)\n  question.value = ''\n}",
+  "template": "<div v-for=\"(text, index) in messages\" :key=\"index\">\n  <p class=\"whitespace-pre-wrap break-words\">我：{{ text }}</p>\n  <p>模拟回复：已收到 {{ text.length }} 个字符。</p>\n</div>\n<el-input v-model=\"question\" type=\"textarea\" :rows=\"3\"\n  placeholder=\"输入问题，Ctrl + Enter 发送\"\n  @keydown.ctrl.enter.prevent=\"send\" />\n<div class=\"mt-3 flex items-center justify-between gap-3\">\n  <el-button link @click=\"messages = []\">清空对话</el-button>\n  <el-button type=\"primary\" :disabled=\"!question.trim()\" @click=\"send\">\n    发送\n  </el-button>\n</div>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst question = ref('')\nconst messages = ref<string[]>([])\nconst send = () => {\n  const text = question.value.trim()\n  if (!text) return\n  messages.value.push(text)\n  question.value = ''\n}\n<\/script>\n\n<template>\n  <div v-for=\"(text, index) in messages\" :key=\"index\">\n    <p class=\"whitespace-pre-wrap break-words\">我：{{ text }}</p>\n    <p>模拟回复：已收到 {{ text.length }} 个字符。</p>\n  </div>\n  <el-input v-model=\"question\" type=\"textarea\" :rows=\"3\"\n    placeholder=\"输入问题，Ctrl + Enter 发送\"\n    @keydown.ctrl.enter.prevent=\"send\" />\n  <div class=\"mt-3 flex items-center justify-between gap-3\">\n    <el-button link @click=\"messages = []\">清空对话</el-button>\n    <el-button type=\"primary\" :disabled=\"!question.trim()\" @click=\"send\">\n      发送\n    </el-button>\n  </div>\n</template>",
+  setup(){
+    const question = ref('')
+    const messages = ref([])
+    const send = () => {
+      const text = question.value.trim()
+      if (!text) return
+      messages.value.push(text)
+      question.value = ''
+    }
+    return { question, messages, send }
+  }
+},
+{
+  "key": "elpreview",
+  "name": "正文实时预览",
+  "tip": "输入和展示使用同一个变量。双花括号会按纯文本显示内容。",
+  "group": "组合",
+  "script": "import { ref } from 'vue'\n\nconst text = ref('第一行\\n第二行')",
+  "template": "<el-input v-model=\"text\" type=\"textarea\" :rows=\"3\" placeholder=\"请输入正文\" />\n<el-card class=\"mt-3\" shadow=\"never\">\n  <template #header>实时预览</template>\n  <div class=\"whitespace-pre-wrap break-words\">{{ text || '等待输入' }}</div>\n</el-card>",
+  "full": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\n\nconst text = ref('第一行\\n第二行')\n<\/script>\n\n<template>\n  <el-input v-model=\"text\" type=\"textarea\" :rows=\"3\" placeholder=\"请输入正文\" />\n  <el-card class=\"mt-3\" shadow=\"never\">\n    <template #header>实时预览</template>\n    <div class=\"whitespace-pre-wrap break-words\">{{ text || '等待输入' }}</div>\n  </el-card>\n</template>",
+  setup(){
+    const text = ref('第一行\n第二行')
+    return { text }
+  }
+}
+]
+
+for(const i of items) i.example=markRaw({template:i.template,setup:i.setup})
+function highlight(text) {
+  const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+  const pattern=/("[^"\n]*"|'[^'\n]*'|<\/?[\w-]+|\b(?:from|import|const|if|return|async|await|ref|reactive|computed|true|false|try|finally)\b)/g
+  return text.split(pattern).map((s,i)=>i%2?'<span class="'+(s[0]==='<'?'tag':/^['"]/.test(s)?'str':'kw')+'">'+esc(s)+'</span>':esc(s)).join('')
+}
+const app=Vue.createApp({
+  setup(){
+    const query=ref(''),search=ref(null),output=ref(null),part=ref('full'),copied=ref(false),help=ref(false),rev=ref(0)
+    const tabs=[{id:'full',label:'完整 .vue'},{id:'template',label:'模板'},{id:'script',label:'脚本'}]
+    function fromHash(){return items.find(i=>i.key===location.hash.slice(1))||items[0]}
+    const item=Vue.shallowRef(fromHash())
+    const position=computed(()=>items.indexOf(item.value))
+    const neighbor=n=>items[(position.value+n+items.length)%items.length]
+    const groups=computed(()=>{
+      const keyword=query.value.toLowerCase().trim()
+      return [...new Set(items.map(i=>i.group))].map(name=>({
+        name,items:items.filter(i=>i.group===name&&[i.name,i.key+'js',i.group,i.template].some(s=>s.toLowerCase().includes(keyword)))
+      })).filter(group=>group.items.length)
+    })
+    const colored=computed(()=>highlight(item.value[part.value]))
+    const tip=computed(()=>({
+      full:'适合放进空白 .vue 文件。给已有页面添加控件时，分别复制模板和脚本。',
+      template:'粘贴到现有 <template> 内。记得在脚本区加上对应变量和方法。',
+      script:'粘贴到 <script setup lang="ts"> 内。重复的 import 只保留一次。'
+    })[part.value])
+    function choose(key){
+      const found=items.find(i=>i.key===key)
+      if(!found)return
+      item.value=found
+      if(location.hash!=='#'+key)location.hash=key
+      window.scrollTo(0,0)
+      nextTick(()=>document.querySelector('.index button.active')?.scrollIntoView({block:'nearest'}))
+    }
+    function step(n){query.value='';choose(neighbor(n).key)}
+    function firstMatch(){const found=groups.value[0]?.items[0];if(found)choose(found.key)}
+    let timer
+    async function copyCode(){
+      const source=item.value[part.value]
+      try{await navigator.clipboard.writeText(source)}
+      catch{
+        const range=document.createRange()
+        range.selectNodeContents(output.value)
+        const sel=window.getSelection()
+        sel.removeAllRanges();sel.addRange(range)
+        if(!document.execCommand('copy')){ElMessage.info('已选中代码，按 Ctrl + C 复制');return}
+        sel.removeAllRanges()
+      }
+      clearTimeout(timer)
+      copied.value=true
+      timer=setTimeout(()=>copied.value=false,1500)
+    }
+    Vue.watch([part,item],()=>{copied.value=false;if(output.value)output.value.scrollTop=output.value.scrollLeft=0})
+    window.addEventListener('hashchange',()=>{const found=fromHash();if(found!==item.value)choose(found.key)})
+    window.addEventListener('keydown',event=>{
+      if(event.key==='/' && !/INPUT|TEXTAREA|SELECT/.test(event.target.tagName) && search.value?.offsetWidth){
+        event.preventDefault();search.value.focus()
+      }
+    })
+    return {items,query,search,output,part,copied,help,rev,tabs,item,position,neighbor,groups,colored,tip,choose,step,firstMatch,copyCode}
+  }
+})
+app.use(ElementPlus,{locale:ElementPlusLocaleZhCn})
+app.mount('#app')
+document.querySelector('#status').remove()
+</script>
+</body>
+</html>

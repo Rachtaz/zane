@@ -1,0 +1,39 @@
+# 环境变量和密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python 虚拟环境和缓存
+.venv/
+__pycache__/
+*.pyc
+
+# 前端依赖和构建产物
+node_modules/
+dist/
+*.tsbuildinfo
+
+# 用户上传的文件
+uploads/
+
+# 本地 PostgreSQL 数据库
+.local-postgresql/
+
+# 数据库备份（保留 backend/alembic/ 中的迁移脚本）
+/migration/
+*.dump
+
+# 日志、安装程序和打包产物
+*.log
+*.exe
+/output/
+
+# 编辑器配置
+.vscode/
+.idea/
+
+# 系统文件
+.DS_Store
+Thumbs.db
