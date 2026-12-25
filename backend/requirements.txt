@@ -1,0 +1,16 @@
+fastapi>=0.109,<1
+uvicorn[standard]>=0.27,<1
+sqlalchemy>=2,<3
+greenlet>=3,<4
+asyncpg>=0.29,<1
+pydantic>=2,<3
+pydantic-settings>=2,<3
+email-validator>=2,<3
+python-multipart>=0.0.9,<1
+bcrypt>=4,<6
+python-jose[cryptography]>=3.3,<4
+alembic>=1.12,<2
+httpx>=0.26,<1
+openai
+langchain-core>=1,<2
+langchain-text-splitters>=1,<2

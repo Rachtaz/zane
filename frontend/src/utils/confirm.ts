@@ -1,0 +1,2 @@
+import { ElMessageBox } from 'element-plus'
+export async function confirmDelete(message: string): Promise<boolean> {  try { await ElMessageBox.confirm(message, '确认操作', { type: 'warning' }); return true }  catch { return false }}
