@@ -41,7 +41,7 @@ class aiin(BaseModel):
     
 @router.post("")
 async def aichatpost(data:aiin,user:User=Depends(get_current_user)):
-    return await aichat_service.aichat(data,user)
+    return await aichat_service.aichat(data,user.id)
 
 
 # async def owned(db:AsyncSession,model,resouce_id:str,user_id:str):
@@ -50,7 +50,7 @@ async def aichatpost(data:aiin,user:User=Depends(get_current_user)):
 async def ragchatpost(data:aiin,user:User=Depends(get_current_user),db:AsyncSession=Depends(get_db)):
     files = []
     for document_id in data.document_ids:
-        ss = await owned(db, Document, document_id, user)
+        ss = await owned(db, Document, document_id, user.id)
         path = document_service.stored_path(ss.file_path)
         files.append((path, ss.filename))
     ragreply=rag.retrieve(data.question,files)
@@ -58,7 +58,7 @@ async def ragchatpost(data:aiin,user:User=Depends(get_current_user),db:AsyncSess
     for i in ragreply:
         contexts+=i.page_content+"\n"
     if not ragreply:
-        return await aichat_service.aichat(data,user)
+        return await aichat_service.aichat(data,user.id)
     prompts=study_prompt.build_messages(data.question,data.history,context=contexts)
    
-    return await aichat_service.ragaichat(data,user,contexts)
+    return await aichat_service.ragaichat(data,user.id,contexts)

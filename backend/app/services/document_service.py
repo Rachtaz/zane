@@ -39,13 +39,13 @@ async def upload_document(db:AsyncSession,user_id:str,filename:str,content:bytes
         raise BusinessError("没有内容")
     if len(content)>settings.max_file_size:
         raise BusinessError("文件太大")
-    relative=f"{user_id.id}/{uuid4().hex}{extension}"
+    relative=f"{user_id}/{uuid4().hex}{extension}"
     path=stored_path(relative)
     ss=path.parent
     
     await asyncio.to_thread(path.parent.mkdir,parents=True,exist_ok=True)
     await asyncio.to_thread(path.write_bytes,content)
-    doc=Document(user_id=user_id.id,course_id=course_id,filename=filename,file_path=relative,file_size=len(content))
+    doc=Document(user_id=user_id,course_id=course_id,filename=filename,file_path=relative,file_size=len(content))
     db.add(doc)
     try:
         await db.commit()
