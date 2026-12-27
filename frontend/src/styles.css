@@ -59,7 +59,7 @@ button:disabled { cursor: not-allowed; }
 .el-button:not(.is-link,.is-text,.is-circle,.el-button--small) { height: 38px; padding-inline: 16px; }
 .el-button.el-button--primary:not(.is-link,.is-text) { font-weight: 550; }
 .el-button .el-icon { font-size: 16px; }
-.el-dialog, .el-message-box { --el-dialog-border-radius: 18px; --el-dialog-padding-primary: 24px; --el-messagebox-border-radius: 16px; max-width: calc(100vw - 28px); }
+.el-dialog, .el-message-box { --el-dialog-border-radius: 18px; --el-dialog-padding-primary: 24px; --el-messagebox-border-radius: 16px; max-width: calc(100vw - 28px);width:320px }
 .el-dialog .el-dialog__title, .el-message-box__title { font-weight: 650; }
 .el-dialog .el-dialog__header { padding-bottom: 22px; }
 .el-dialog .el-dialog__footer { padding-top: 8px; }

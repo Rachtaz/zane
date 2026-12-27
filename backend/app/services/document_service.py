@@ -10,7 +10,7 @@ from app.config import UPLOAD_ROOT, settings
 from app.errors import BusinessError
 from app.models import Document
 from app.services.common import check_course, owned
-logger = logging.getLogger(__name__)
+
 # 存文件的路径
 def stored_path(relative:str) -> Path:
     path=(UPLOAD_ROOT/relative).resolve()
@@ -59,9 +59,9 @@ async def upload_document(db:AsyncSession,user_id:str,filename:str,content:bytes
 async def delete_document(db:AsyncSession,user_id:str,document_id:str):
     doc=await owned(db,Document,document_id,user_id)
     path=stored_path(doc.file_path)
-    await db.delete(doc)
+    await db.delete(doc) 
     await db.commit()
     try:
         await asyncio.to_thread(path.unlink,missing_ok=True)
-    except OSError:
-        logger.exception("Document row deleted but file cleanup failed")
+    except Exception:
+        raise BusinessError("文件删除失败", 500)
